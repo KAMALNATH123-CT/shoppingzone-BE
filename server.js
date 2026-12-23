@@ -42,7 +42,7 @@ app.get("/orders", async (req, res) => res.json(await Order.find().sort({ create
 app.post("/orders", async (req, res) => res.json(await new Order(req.body).save()));
 app.put("/orders/:id", async (req, res) => res.json(await Order.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true })));
 
-app.listen(process.env.PORT || 5000, () => console.log("Server running on port 5000"));
+app.listen(process.env.PORT, () => console.log("Server running on port 5000"));
 
 
 
